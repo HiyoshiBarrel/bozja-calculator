@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>一騎打ち 必要ロストアクション計算</title>
+<style>
+body{font-family:sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#fafafa}
+h2{text-align:center}
+input{width:80px;font-size:18px;padding:5px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ccc;padding:8px}
+th{background:#eee}
+td:nth-child(2){text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<h2>一騎打ち 必要ロストアクション計算</h2>
+<p>南方ボズヤ戦線：<input id="southern" type="number" value="0" min="0"> 回</p>
+<p>ザトゥノル高原：<input id="zadnor" type="number" value="0" min="0"> 回</p>
+<table>
+<thead><tr><th>ロストアクション</th><th>必要数</th><th>必要シャード</th><th>入手方法</th></tr></thead>
+<tbody id="result"></tbody>
+</table>
+<script>
+const data=[
+{action:"マジックフォント",shard:"未鑑定ロストシャード・戦術",method:"攻城戦 捕虜救出宝箱",southern:1,zadnor:1},
+{action:"背水の境地",shard:"未鑑定ロストシャード・決意",method:"CEダーインスレイヴ、CEチルヴニク",southern:1,zadnor:1},
+{action:"フレアスター",shard:"未鑑定ロストシャード・叡智",method:"GD、ボズヤクラスター交換",southern:1,zadnor:1},
+{action:"チェインスペル",shard:"未鑑定ロストシャード・美技",method:"高原中段★モブ、スプライト",southern:1,zadnor:2},
+{action:"エクセレンス",shard:"未鑑定ロストシャード・英雄",method:"ダル・リアータ宝箱（確率）",southern:1,zadnor:2},
+{action:"ブレイブ",shard:"未鑑定ロストシャード・献身",method:"南方上段スプライト",southern:1,zadnor:1},
+{action:"プロテスⅡ",shard:"未鑑定ロストシャード・死守",method:"高原上段ヤマーorラプトル",southern:1,zadnor:1},
+{action:"シェルⅡ",shard:"未鑑定ロストシャード・死守",method:"高原上段ヤマーorラプトル",southern:1,zadnor:1},
+{action:"バブル",shard:"未鑑定ロストシャード・頑強",method:"高原上段CE報酬",southern:1,zadnor:1},
+{action:"ディスペル",shard:"未鑑定ロストシャード・熟練",method:"南方中段★モブ、ボズヤクラスター交換",southern:1,zadnor:1},
+{action:"レジスタンスリレイザー",shard:"未鑑定ロストシャード・治癒",method:"南方中段スプライト、スケルトン討伐",southern:1,zadnor:1},
+{action:"レジスタンスポーションキット",shard:"未鑑定ロストシャード・治癒",method:"南方中段スプライト、スケルトン討伐",southern:1,zadnor:1},
+{action:"レジスタンスエーテルキット",shard:"未鑑定ロストシャード・治癒",method:"南方中段スプライト、スケルトン討伐",southern:1,zadnor:1},
+{action:"司祭の霊薬",shard:"未鑑定ロストシャード・睡魔",method:"攻城戦 捕虜救出宝箱",southern:1,zadnor:1},
+{action:"光のカーテン",shard:"未鑑定ロストシャード・月光",method:"高原中段グリズリー、アバドン討伐",southern:0,zadnor:1}
+];
+function calc(){
+const south=Number(document.getElementById("southern").value)||0;
+const zad=Number(document.getElementById("zadnor").value)||0;
+document.getElementById("result").innerHTML=data.map(i=>`<tr><td>${i.action}</td><td>${i.southern*south+i.zadnor*zad}</td><td>${i.shard}</td><td>${i.method}</td></tr>`).join("");
+}
+southern.oninput=calc;zadnor.oninput=calc;calc();
+</script>
+</body></html>
