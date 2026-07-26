@@ -2,63 +2,155 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-  <meta name="description" content="南方ボズヤ戦線・ザトゥノル高原の一騎打ちに必要なロストアクション数を計算できるツールです。">
+<meta name="description" content="南方ボズヤ戦線・ザトゥノル高原の一騎打ちに必要なロストアクション数を計算できるツールです。">
 <meta property="og:site_name" content="一騎打ち 必要ロストアクション計算">
 <title>一騎打ち 必要ロストアクション計算</title>
-  <meta property="og:title" content="一騎打ち 必要ロストアクション計算">
-<meta property="og:description" content="南方ボズヤ戦線・ザトゥノル高原の一騎打ちに必要なロストアクション数を計算できるツールです。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hiyoshibarrel.github.io/bozja-calculator/">
-<meta property="og:image" content="https://hiyoshibarrel.github.io/bozja-calculator/ogp.png">
-  <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="一騎打ち 必要ロストアクション計算">
-<meta name="twitter:description" content="南方ボズヤ戦線・ザトゥノル高原対応">
-<meta name="twitter:image" content="https://hiyoshibarrel.github.io/bozja-calculator/ogp.png">
 
 <style>
-body{font-family:sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#fafafa}
-h2{text-align:center}
-input{width:80px;font-size:18px;padding:5px}
-table{width:100%;border-collapse:collapse;margin-top:20px}
-th,td{border:1px solid #ccc;padding:8px}
-th{background:#eee}
-td:nth-child(2){text-align:center;font-weight:bold}
+body{
+    font-family:sans-serif;
+    max-width:900px;
+    margin:30px auto;
+    padding:20px;
+    background:#fafafa;
+}
+h2{text-align:center;}
+label{
+    display:inline-block;
+    margin:8px 0;
+}
+input,select{
+    font-size:16px;
+    padding:5px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #ccc;
+    padding:8px;
+}
+th{
+    background:#eee;
+}
+td:nth-child(2){
+    text-align:center;
+    font-weight:bold;
+}
 </style>
 </head>
+
 <body>
+
 <h2>一騎打ち 必要ロストアクション計算</h2>
-<p>南方ボズヤ戦線：<input id="southern" type="number" value="0" min="0"> 回</p>
-<p>ザトゥノル高原：<input id="zadnor" type="number" value="0" min="0"> 回</p>
+
+<p>
+攻略方式：
+<select id="route">
+<option value="flare">フレアスター固定式</option>
+<option value="excel">エクセレンス2枚式</option>
+</select>
+</p>
+
+<p>
+南方ボズヤ戦線：
+<input id="southern" type="number" value="0" min="0">
+回
+</p>
+
+<p>
+ザトゥノル高原：
+<input id="zadnor" type="number" value="0" min="0">
+回
+</p>
+
 <table>
-<thead><tr><th>ロストアクション</th><th>必要数</th><th>必要シャード</th><th>入手方法</th></tr></thead>
+<thead>
+<tr>
+<th>ロストアクション</th>
+<th>必要数</th>
+<th>必要シャード</th>
+<th>入手方法</th>
+</tr>
+</thead>
+
 <tbody id="result"></tbody>
+
 </table>
+
 <script>
-const data=[
-{action:"マジックフォント",shard:"未鑑定ロストシャード・戦術",method:"攻城戦 捕虜救出宝箱",southern:1,zadnor:1},
-{action:"背水の境地",shard:"未鑑定ロストシャード・決意",method:"CEダーインスレイヴ、CEチルヴニク",southern:1,zadnor:1},
-{action:"フレアスター",shard:"未鑑定ロストシャード・叡智",method:"GD、ボズヤクラスター交換",southern:1,zadnor:1},
-{action:"チェインスペル",shard:"未鑑定ロストシャード・美技",method:"高原中段★モブ、スプライト",southern:1,zadnor:2},
-{action:"エクセレンス",shard:"未鑑定ロストシャード・英雄",method:"ダル・リアータ宝箱（確率）",southern:1,zadnor:2},
-{action:"ブレイブ",shard:"未鑑定ロストシャード・献身",method:"南方上段スプライト",southern:1,zadnor:1},
-{action:"プロテスⅡ",shard:"未鑑定ロストシャード・死守",method:"高原上段ヤマーorラプトル",southern:1,zadnor:1},
-{action:"シェルⅡ",shard:"未鑑定ロストシャード・死守",method:"高原上段ヤマーorラプトル",southern:1,zadnor:1},
-{action:"バブル",shard:"未鑑定ロストシャード・頑強",method:"高原上段CE報酬",southern:1,zadnor:1},
-{action:"ディスペル",shard:"未鑑定ロストシャード・熟練",method:"南方中段★モブ、ボズヤクラスター交換",southern:1,zadnor:1},
-{action:"レジスタンスリレイザー",shard:"未鑑定ロストシャード・治癒",method:"南方中段スプライト、スケルトン討伐",southern:1,zadnor:1},
-{action:"レジスタンスポーションキット",shard:"未鑑定ロストシャード・治癒",method:"南方中段スプライト、スケルトン討伐",southern:1,zadnor:1},
-{action:"レジスタンスエーテルキット",shard:"未鑑定ロストシャード・治癒",method:"南方中段スプライト、スケルトン討伐",southern:1,zadnor:1},
-{action:"司祭の霊薬",shard:"未鑑定ロストシャード・睡魔",method:"攻城戦 捕虜救出宝箱",southern:1,zadnor:1},
-{action:"光のカーテン",shard:"未鑑定ロストシャード・月光",method:"高原中段グリズリー、アバドン討伐",southern:0,zadnor:1}
+
+const flareData=[
+{a:"マジックフォント",s:"未鑑定ロストシャード・戦術",m:"攻城戦 捕虜救出宝箱",south:1,zad:1},
+{a:"背水の境地",s:"未鑑定ロストシャード・決意",m:"CEダーインスレイヴ、CEチルヴニク",south:1,zad:1},
+{a:"捨身の境地",s:"未鑑定ロストシャード・決意",m:"CEダーインスレイヴ、CEチルヴニク",south:0,zad:1},
+{a:"フレアスター",s:"未鑑定ロストシャード・叡智",m:"GD、ボズヤクラスター交換",south:1,zad:1},
+{a:"チェインスペル",s:"未鑑定ロストシャード・美技",m:"高原中段★モブ、スプライト",south:1,zad:2},
+{a:"エクセレンス",s:"未鑑定ロストシャード・英雄",m:"ダル・リアータ宝箱（確率）",south:1,zad:1},
+{a:"ブレイブ",s:"未鑑定ロストシャード・献身",m:"南方上段スプライト",south:1,zad:1},
+{a:"プロテスⅡ",s:"未鑑定ロストシャード・死守",m:"高原上段ヤマーorラプトル",south:1,zad:1},
+{a:"シェルⅡ",s:"未鑑定ロストシャード・死守",m:"高原上段ヤマーorラプトル",south:1,zad:1},
+{a:"バブル",s:"未鑑定ロストシャード・頑強",m:"高原上段CE報酬",south:1,zad:1},
+{a:"ディスペル（ライアン必須）",s:"未鑑定ロストシャード・熟練",m:"南方中段★モブ、ボズヤクラスター交換",south:1,zad:1},
+{a:"レジスタンスリレイザー",s:"未鑑定ロストシャード・治癒",m:"南方中段スプライト、スケルトン討伐",south:1,zad:1},
+{a:"レジスタンスポーションキット",s:"未鑑定ロストシャード・治癒",m:"南方中段スプライト、スケルトン討伐",south:1,zad:1},
+{a:"レジスタンスエーテルキット",s:"未鑑定ロストシャード・治癒",m:"南方中段スプライト、スケルトン討伐",south:1,zad:1},
+{a:"司祭の霊薬",s:"未鑑定ロストシャード・睡魔",m:"攻城戦 捕虜救出宝箱",south:1,zad:1},
+{a:"光のカーテン（メネニウス必須）",s:"未鑑定ロストシャード・月光",m:"高原中段グリズリー、アバドン討伐",south:0,zad:1}
 ];
+
+const excelData=[
+{a:"マジックフォント",s:"未鑑定ロストシャード・戦術",m:"攻城戦 捕虜救出宝箱",south:1,zad:1},
+{a:"背水の境地",s:"未鑑定ロストシャード・決意",m:"CEダーインスレイヴ、CEチルヴニク",south:1,zad:1},
+{a:"フレアスター",s:"未鑑定ロストシャード・叡智",m:"GD、ボズヤクラスター交換",south:1,zad:1},
+{a:"チェインスペル",s:"未鑑定ロストシャード・美技",m:"高原中段★モブ、スプライト",south:1,zad:2},
+{a:"エクセレンス",s:"未鑑定ロストシャード・英雄",m:"ダル・リアータ宝箱（確率）",south:1,zad:2},
+{a:"ブレイブ",s:"未鑑定ロストシャード・献身",m:"南方上段スプライト",south:1,zad:1},
+{a:"プロテスⅡ",s:"未鑑定ロストシャード・死守",m:"高原上段ヤマーorラプトル",south:1,zad:1},
+{a:"シェルⅡ",s:"未鑑定ロストシャード・死守",m:"高原上段ヤマーorラプトル",south:1,zad:1},
+{a:"バブル",s:"未鑑定ロストシャード・頑強",m:"高原上段CE報酬",south:1,zad:1},
+{a:"ディスペル（ライアン必須）",s:"未鑑定ロストシャード・熟練",m:"南方中段★モブ、ボズヤクラスター交換",south:1,zad:1},
+{a:"レジスタンスリレイザー",s:"未鑑定ロストシャード・治癒",m:"南方中段スプライト、スケルトン討伐",south:1,zad:1},
+{a:"レジスタンスポーションキット",s:"未鑑定ロストシャード・治癒",m:"南方中段スプライト、スケルトン討伐",south:1,zad:1},
+{a:"レジスタンスエーテルキット",s:"未鑑定ロストシャード・治癒",m:"南方中段スプライト、スケルトン討伐",south:1,zad:1},
+{a:"司祭の霊薬",s:"未鑑定ロストシャード・睡魔",m:"攻城戦 捕虜救出宝箱",south:1,zad:1},
+{a:"光のカーテン（メネニウス必須）",s:"未鑑定ロストシャード・月光",m:"高原中段グリズリー、アバドン討伐",south:0,zad:1}
+];
+
 function calc(){
-const south=Number(document.getElementById("southern").value)||0;
-const zad=Number(document.getElementById("zadnor").value)||0;
-document.getElementById("result").innerHTML=data.map(i=>`<tr><td>${i.action}</td><td>${i.southern*south+i.zadnor*zad}</td><td>${i.shard}</td><td>${i.method}</td></tr>`).join("");
+
+const south=Number(southern.value)||0;
+const zad=Number(zadnor.value)||0;
+
+const list=route.value==="flare"
+?flareData
+:excelData;
+
+result.innerHTML=list.map(i=>{
+
+const total=i.south*south+i.zad*zad;
+
+return `
+<tr>
+<td>${i.a}</td>
+<td>${total}</td>
+<td>${i.s}</td>
+<td>${i.m}</td>
+</tr>`;
+
+}).join("");
+
 }
-southern.oninput=calc;zadnor.oninput=calc;calc();
+
+southern.oninput=calc;
+zadnor.oninput=calc;
+route.onchange=calc;
+
+calc();
+
 </script>
-</body></html>
+
+</body>
+</html>
